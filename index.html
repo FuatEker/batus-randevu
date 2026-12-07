@@ -668,8 +668,9 @@ function adminHtml() {
     <div class="card">
       <h3>${t('newCampaign')}</h3>
       <form id="campForm" class="form">
-        <label>${t('cTitle')}<input name="title" required></label>
-        <label>${t('cText')}<textarea name="text" rows="3" required></textarea></label>
+        ${['tr', 'de', 'en', 'ar'].map(k => `
+        <label>${t('cTitle')} · ${T[k].langName}${k === 'tr' ? ' (zorunlu)' : ' (boşsa otomatik çevrilir)'}<input name="title_${k}"${k === 'tr' ? ' required' : ''}${k === 'ar' ? ' dir="rtl"' : ''}></label>
+        <label>${t('cText')} · ${T[k].langName}<textarea name="text_${k}" rows="2"${k === 'tr' ? ' required' : ''}${k === 'ar' ? ' dir="rtl"' : ''}></textarea></label>`).join('')}
         <label>${t('cSection')}
           <select name="section">
             ${profile.role === 'section_manager' ? '' : `<option value="all">${t('cAll')}</option>`}
@@ -828,15 +829,40 @@ async function setStatus(id, status) {
   adminBookings = adminBookings.filter(b => b.id !== id || status === 'active');
 }
 
+// Ücretsiz çeviri servisi (MyMemory). Kısa kampanya metinleri için yeterli.
+async function translateText(text, target) {
+  const url = 'https://api.mymemory.translated.net/get?q=' + encodeURIComponent(text) + '&langpair=tr|' + target;
+  const r = await fetch(url);
+  const j = await r.json();
+  const out = j && j.responseData && j.responseData.translatedText;
+  if (!out || (j.responseStatus && Number(j.responseStatus) !== 200)) throw new Error('translate failed: ' + target);
+  return out;
+}
+
 async function addCampaign(f) {
-  const title = f.elements.title.value.trim();
-  const text = f.elements.text.value.trim();
+  const titles = {}, texts = {};
+  for (const k of ['tr', 'de', 'en', 'ar']) {
+    const ti = f.elements['title_' + k].value.trim();
+    const te = f.elements['text_' + k].value.trim();
+    if (ti) titles[k] = ti;
+    if (te) texts[k] = te;
+  }
   const valid_until = f.elements.valid_until.value;
-  if (!title || !text || !valid_until) return toast(t('required'));
+  if (!titles.tr || !texts.tr || !valid_until) return toast(t('required'));
+  // Boş kalan diller Türkçe metinden otomatik çevrilir (Almanca, İngilizce, Arapça)
+  for (const k of ['de', 'en', 'ar']) {
+    try {
+      if (!titles[k]) titles[k] = await translateText(titles.tr, k);
+      if (!texts[k]) texts[k] = await translateText(texts.tr, k);
+    } catch (e) {
+      console.error(e);
+      return toast(t('netError'));
+    }
+  }
   const { error } = await db.from('campaigns').insert({
     section: f.elements.section.value,
-    title: { de: title, tr: title, en: title, ar: title },
-    text: { de: text, tr: text, en: text, ar: text },
+    title: titles,
+    text: texts,
     badge: f.elements.badge.value.trim() || null,
     valid_until, active: true
   });
