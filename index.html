@@ -13,6 +13,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600&family=Noto+Naskh+Arabic:wght@500;700&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
 :root{
   --bg:#0c0b0a; --card:#161411; --card2:#1d1915;
@@ -36,7 +37,6 @@ small{color:var(--mut)}
 @keyframes up{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 
-/* Splash / Sprache */
 .splash{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:28px 20px;text-align:center}
 .logo{width:150px;height:150px;border-radius:50%;box-shadow:0 0 0 1px var(--line),0 20px 60px rgba(201,164,76,.16);display:block;margin:0 auto}
 .logo.xl{width:200px;height:200px}
@@ -46,7 +46,6 @@ small{color:var(--mut)}
 .lang:active{transform:scale(.97)}
 .lang.on{border-color:var(--gold);color:var(--gold)}
 
-/* Hero & Startseite */
 .hero{text-align:center;padding:26px 16px 6px}
 .hero h1{margin-top:14px}
 .welcome{color:var(--mut);margin:14px 0 4px}
@@ -63,16 +62,15 @@ small{color:var(--mut)}
 .badge{display:inline-block;background:var(--gold);color:#140f07;font-weight:700;font-size:.74rem;padding:3px 10px;border-radius:999px;letter-spacing:.04em}
 .camp.big{max-width:none;flex:none;margin-bottom:14px}
 
-/* Buttons */
 .cta{width:100%;min-height:54px;border:0;border-radius:16px;background:linear-gradient(180deg,#e2c069,var(--gold2));color:#140f07;font:600 1rem system-ui,"Noto Naskh Arabic",sans-serif;letter-spacing:.04em;cursor:pointer;margin-top:12px;box-shadow:0 10px 30px rgba(201,164,76,.22)}
 .cta:active{transform:scale(.99)}
+.cta:disabled{opacity:.5}
 .ghost{min-height:44px;padding:0 16px;border-radius:14px;border:1px solid var(--line);background:transparent;color:var(--gold);font:inherit;cursor:pointer}
 .ghost.sm{min-height:38px;padding:0 12px;font-size:.9rem}
 .ghost.wide{width:100%;margin-top:10px}
 .ghost.danger{color:var(--bad);border-color:rgba(217,130,111,.35)}
 .link{background:none;border:0;color:var(--gold);font:inherit;padding:0;cursor:pointer}
 
-/* Karten & Listen */
 .card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:16px;margin:0 0 14px}
 .svc{display:flex;justify-content:space-between;align-items:center;gap:12px;width:100%;min-height:66px;background:var(--card);border:1px solid var(--line);color:var(--ink);border-radius:16px;padding:14px 16px;margin:0 0 10px;font:inherit;text-align:start;cursor:pointer;transition:border-color .2s,transform .15s}
 .svc:active{transform:scale(.99)}
@@ -93,8 +91,8 @@ small{color:var(--mut)}
 .pill.off{color:var(--bad);border-color:rgba(217,130,111,.4)}
 .hrs{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--line);color:var(--mut)}
 .hrs:last-child{border-bottom:0}
+.state{text-align:center;padding:60px 16px;color:var(--mut)}
 
-/* Buchungsablauf */
 .flowtop{display:flex;align-items:center;gap:12px;margin-top:14px}
 .flowtop h2{margin:0}
 .steps{display:flex;gap:6px;margin:14px 0 6px}
@@ -115,25 +113,23 @@ small{color:var(--mut)}
 .time{min-height:50px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-variant-numeric:tabular-nums;cursor:pointer}
 .time.sel{background:var(--gold);color:#140f07;border-color:var(--gold);font-weight:600}
 
-/* Formulare */
 form.form label{display:grid;gap:6px;margin:12px 0;color:var(--mut);font-size:.9rem}
+form.form label.check{display:flex;gap:10px;align-items:flex-start;color:var(--ink);font-size:.92rem}
+form.form label.check input{width:20px;min-height:20px;margin-top:3px;accent-color:var(--gold)}
 input,textarea,select{font:16px system-ui,"Noto Naskh Arabic",sans-serif;color:var(--ink);background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:13px 14px;min-height:50px;width:100%}
 textarea{resize:vertical}
 input:focus,textarea:focus,select:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 3px rgba(201,164,76,.12)}
 .done{text-align:center}
-.check{width:96px;height:96px;margin:26px auto 12px;border-radius:50%;border:2px solid var(--gold);display:grid;place-items:center;box-shadow:0 0 40px rgba(201,164,76,.25)}
-.check svg{width:44px;height:44px;stroke:var(--gold);fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.check-ring{width:96px;height:96px;margin:26px auto 12px;border-radius:50%;border:2px solid var(--gold);display:grid;place-items:center;box-shadow:0 0 40px rgba(201,164,76,.25)}
+.check-ring svg{width:44px;height:44px;stroke:var(--gold);fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
 .done .card{text-align:start}
-.bk .sum{border-bottom:0;padding-bottom:0}
 
-/* Tab-Leiste */
 #tabbar{position:fixed;left:0;right:0;bottom:0;display:flex;justify-content:space-around;gap:4px;padding:8px 8px calc(8px + env(safe-area-inset-bottom));background:rgba(12,11,10,.84);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-top:1px solid var(--line);z-index:20}
 #tabbar[hidden]{display:none}
 .tb{flex:1;max-width:116px;display:flex;flex-direction:column;align-items:center;gap:3px;min-height:54px;border:0;background:none;color:var(--mut);font:500 .7rem system-ui,"Noto Naskh Arabic",sans-serif;cursor:pointer;border-radius:14px}
 .tb svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .tb.on{color:var(--gold)}
 
-/* Toast */
 #toast{position:fixed;top:calc(14px + env(safe-area-inset-top));left:50%;transform:translate(-50%,-180%);background:#221d16;color:var(--ink);border:1px solid var(--line);padding:12px 18px;border-radius:14px;z-index:50;transition:transform .35s cubic-bezier(.2,.8,.2,1);max-width:92vw;text-align:center;box-shadow:0 12px 30px rgba(0,0,0,.5)}
 #toast.show{transform:translate(-50%,0)}
 </style>
@@ -144,54 +140,23 @@ input:focus,textarea:focus,select:focus{outline:none;border-color:var(--gold);bo
 <div id="toast" role="status" aria-live="polite"></div>
 
 <script>
-/* ==================== KONFIGURATION – bitte anpassen ==================== */
+/* ==================== KONFİGÜRASYON – bitte anpassen ==================== */
 const CONFIG = {
   shopName: "Batu's Barbershop",
   owner: 'Batuhan Eker',
   address: 'Augsburg, Deutschland',   // ← Straße & Hausnummer eintragen
   phone: '+49 000 000000',            // ← echte Telefonnummer eintragen
-  adminPin: '1234',                   // ← PIN unbedingt ändern!
   slotMinutes: 30,
   horizonDays: 21,
+  tz: 'Europe/Berlin',
   // 0 = So, 1 = Mo … 6 = Sa   (null = geschlossen)
   hours: { 0: null, 1: [9, 19], 2: [9, 19], 3: [9, 19], 4: [9, 19], 5: [9, 19], 6: [9, 18] },
-  sections: {
-    men: {
-      staff: ['Barber A', 'Barber B', 'Barber C'],   // ← echte Namen eintragen
-      services: [
-        { id: 'm_cut',   min: 30, price: 22, name: { de: 'Herrenhaarschnitt', tr: 'Saç Kesimi', en: "Men's haircut", ar: 'قص شعر رجالي' } },
-        { id: 'm_beard', min: 20, price: 14, name: { de: 'Bartpflege', tr: 'Sakal Düzeltme', en: 'Beard trim', ar: 'تهذيب اللحية' } },
-        { id: 'm_combo', min: 50, price: 32, name: { de: 'Haarschnitt + Bart', tr: 'Saç + Sakal', en: 'Haircut + beard', ar: 'قص الشعر + اللحية' } },
-        { id: 'm_hot',   min: 40, price: 28, name: { de: 'Heiße Nassrasur', tr: 'Sıcak Havlu Tıraş', en: 'Hot towel shave', ar: 'حلاقة بالمنشفة الساخنة' } },
-        { id: 'm_kid',   min: 25, price: 15, name: { de: 'Kinderhaarschnitt (bis 12)', tr: 'Çocuk Saç Kesimi (12 yaşa kadar)', en: "Kids' haircut (up to 12)", ar: 'قص شعر أطفال (حتى 12 سنة)' } }
-      ]
-    },
-    women: {
-      staff: ['Stylist A', 'Stylist B'],               // ← echte Namen eintragen
-      services: [
-        { id: 'w_cut',     min: 45,  price: 35, name: { de: 'Damenhaarschnitt', tr: 'Bayan Saç Kesimi', en: "Women's haircut", ar: 'قص شعر نسائي' } },
-        { id: 'w_color',   min: 120, price: 70, name: { de: 'Färben / Strähnen', tr: 'Boya / Röfle', en: 'Color / highlights', ar: 'صبغة / خصلات' } },
-        { id: 'w_style',   min: 40,  price: 25, name: { de: 'Styling & Föhnen', tr: 'Şekillendirme & Fön', en: 'Styling & blow-dry', ar: 'تصفيف وسشوار' } },
-        { id: 'w_keratin', min: 150, price: 90, name: { de: 'Glätten / Keratin', tr: 'Düzleştirme / Keratin', en: 'Straightening / keratin', ar: 'فرد / كيراتين' } },
-        { id: 'w_bridal',  min: 90,  price: 60, name: { de: 'Brautfrisur', tr: 'Gelin Saçı', en: 'Bridal hairstyle', ar: 'تسريحة عروس' } }
-      ]
-    }
-  },
-  // Beispiel-Aktionen – durch echte ersetzen oder über den Verwaltungsbereich verwalten
-  campaigns: [
-    { id: 'c1', section: 'all', until: '2026-12-31', badge: '-10 %',
-      title: { de: 'Winter-Special', tr: 'Kış Kampanyası', en: 'Winter special', ar: 'عرض الشتاء الخاص' },
-      text:  { de: '10 % Rabatt auf alle Kombi-Leistungen bis Silvester.', tr: 'Yıl sonuna kadar tüm kombi hizmetlerde %10 indirim.', en: '10% off all combo services until New Year’s Eve.', ar: 'خصم 10% على جميع الخدمات المجمعة حتى رأس السنة.' } },
-    { id: 'c2', section: 'men', until: '2027-01-31', badge: 'Mittwoch',
-      title: { de: 'Bart-Mittwoch', tr: 'Sakal Çarşambası', en: 'Beard Wednesday', ar: 'أربعاء اللحية' },
-      text:  { de: 'Jeden Mittwoch Bartpflege mit Heißtuch-Behandlung inklusive.', tr: 'Her çarşamba sıcak havlu bakımıyla sakal düzeltme.', en: 'Every Wednesday: beard trim with hot towel included.', ar: 'كل أربعاء: تهذيب اللحية مع معالجة بالمنشفة الساخنة.' } },
-    { id: 'c3', section: 'women', until: '2027-02-28', badge: 'Neu',
-      title: { de: 'Strähnen-Woche', tr: 'Röfle Haftası', en: 'Highlights week', ar: 'أسبوع الخصلات' },
-      text:  { de: 'Beratung und Strähnen-Termin mit Gratis-Pflegekur.', tr: 'Danışmanlık ve röfle randevusunda ücretsiz bakım kürü.', en: 'Consultation and highlights appointment with a free treatment.', ar: 'استشارة وموعد خصلات مع علاج مجاني للشعر.' } }
-  ]
+  supabaseUrl: 'https://gjewtwcfcleukpfgsydf.supabase.co',
+  supabaseKey: 'sb_publishable_QdhNLqA5vTnFCkGjISjh8w_LTUYzVJe'
 };
+const db = window.supabase.createClient(CONFIG.supabaseUrl, CONFIG.supabaseKey);
 
-/* ==================== Übersetzungen ==================== */
+/* ==================== Çeviriler ==================== */
 const T = {
   de: {
     langName: 'Deutsch', tagline: 'Premium Barbershop & Damensalon', chooseLang: 'Sprache wählen',
@@ -201,18 +166,24 @@ const T = {
     anyStaff: 'Egal, wer frei ist', anyStaffSub: 'Schnellste Buchung', date: 'Datum', time: 'Uhrzeit',
     noSlots: 'Keine freien Zeiten an diesem Tag.', today: 'Heute', details: 'Deine Daten', name: 'Name',
     phone: 'Telefon', email: 'E-Mail (optional)', note: 'Wunsch / Notiz (optional)', notePh: 'z. B. Wunschfriseur, Bartform …',
-    privacy: 'Deine Daten werden nur für deinen Termin verwendet.', confirm: 'Termin bestätigen', back: 'Zurück',
-    summary: 'Zusammenfassung', doneTitle: 'Dein Termin ist gebucht!', doneText: 'Wir freuen uns auf dich.',
-    addCal: 'Zum Kalender hinzufügen', home: 'Zur Startseite', myAppts: 'Meine Termine', noAppts: 'Noch keine Termine.',
-    cancelAppt: 'Termin stornieren', cancelled: 'Storniert', active: 'Bestätigt', cancelledOk: 'Termin storniert.',
-    news: 'Aktionen', profile: 'Profil', language: 'Sprache', shop: 'Studio', hours: 'Öffnungszeiten', closed: 'geschlossen',
-    address: 'Adresse', phoneL: 'Telefon', owner: 'Inhaber', admin: 'Verwaltung', pin: 'PIN', unlock: 'Entsperren',
-    wrongPin: 'Falscher PIN', newCampaign: 'Neue Aktion', cTitle: 'Titel', cText: 'Text', cSection: 'Bereich',
-    cAll: 'Alle', cUntil: 'Gültig bis', cBadge: 'Badge (z. B. -10 %)', publish: 'Veröffentlichen', del: 'Löschen',
-    campaignSaved: 'Aktion veröffentlicht.', required: 'Bitte Pflichtfelder ausfüllen', invalidPhone: 'Bitte eine gültige Telefonnummer eingeben',
-    invalidEmail: 'Bitte eine gültige E-Mail eingeben', slotTaken: 'Diese Zeit ist leider schon vergeben.',
+    privacy: 'Deine Daten werden nur für deinen Termin verwendet.', consent: 'Ich möchte Aktionen und Neuigkeiten per E-Mail erhalten (optional).',
+    confirm: 'Termin bestätigen', back: 'Zurück', summary: 'Zusammenfassung', doneTitle: 'Dein Termin ist gebucht!',
+    doneText: 'Wir freuen uns auf dich.', addCal: 'Zum Kalender hinzufügen', home: 'Zur Startseite',
+    myAppts: 'Meine Termine', noAppts: 'Noch keine Termine.', cancelAppt: 'Termin stornieren', cancelled: 'Storniert',
+    active: 'Bestätigt', cancelledOk: 'Termin storniert.', news: 'Aktionen', profile: 'Profil', language: 'Sprache',
+    shop: 'Studio', hours: 'Öffnungszeiten', closed: 'geschlossen', address: 'Adresse', phoneL: 'Telefon', owner: 'Inhaber',
+    admin: 'Verwaltung', loginTitle: 'Anmelden', email: 'E-Mail', password: 'Passwort', signIn: 'Anmelden', signOut: 'Abmelden',
+    loginFail: 'Anmeldung fehlgeschlagen.', noProfile: 'Für dieses Konto ist kein Zugang eingerichtet.',
+    newCampaign: 'Neue Aktion', cTitle: 'Titel', cText: 'Text', cSection: 'Bereich', cAll: 'Alle', cUntil: 'Gültig bis',
+    cBadge: 'Badge (z. B. -10 %)', publish: 'Veröffentlichen', del: 'Löschen', campaignSaved: 'Aktion veröffentlicht.',
+    upcoming: 'Kommende Termine', markDone: 'Erledigt', markNoShow: 'Nicht erschienen', markCancel: 'Stornieren',
+    st_done: 'Erledigt', st_no_show: 'Nicht erschienen', required: 'Bitte Pflichtfelder ausfüllen',
+    invalidPhone: 'Bitte eine gültige Telefonnummer eingeben', invalidEmail: 'Bitte eine gültige E-Mail eingeben',
+    slotTaken: 'Diese Zeit ist leider schon vergeben.', netError: 'Verbindungsfehler, bitte erneut versuchen.',
+    loading: 'Wird geladen …', loadErr: 'Verbindung fehlgeschlagen. Bitte später erneut versuchen.',
+    tooLate: 'Die Stornierungsfrist ist abgelaufen. Bitte ruf den Salon an.', localNote: 'Diese Termine sind auf diesem Gerät gespeichert.',
     steps: ['Leistung', 'Mitarbeiter', 'Termin', 'Daten'], navHome: 'Start', navBook: 'Buchen', navNews: 'Aktionen',
-    navMine: 'Termine', navProfile: 'Profil', logout: 'Abmelden', bookingsHere: 'Buchungen auf diesem Gerät'
+    navMine: 'Termine', navProfile: 'Profil', logout: 'Abmelden', unlock: 'Anmelden'
   },
   tr: {
     langName: 'Türkçe', tagline: 'Premium Barbershop & Bayan Salon', chooseLang: 'Dil seçin',
@@ -222,18 +193,24 @@ const T = {
     anyStaff: 'Müsait olan herhangi biri', anyStaffSub: 'En hızlı randevu', date: 'Tarih', time: 'Saat',
     noSlots: 'Bu günde boş saat yok.', today: 'Bugün', details: 'Bilgilerin', name: 'Ad Soyad',
     phone: 'Telefon', email: 'E-posta (opsiyonel)', note: 'Not (opsiyonel)', notePh: 'ör. belirli bir çalışan, sakal formu …',
-    privacy: 'Bilgilerin yalnızca randevun için kullanılır.', confirm: 'Randevuyu onayla', back: 'Geri',
-    summary: 'Özet', doneTitle: 'Randevun oluşturuldu!', doneText: 'Seni görmek için sabırsızlanıyoruz.',
-    addCal: 'Takvime ekle', home: 'Ana sayfa', myAppts: 'Randevularım', noAppts: 'Henüz randevu yok.',
-    cancelAppt: 'Randevuyu iptal et', cancelled: 'İptal edildi', active: 'Onaylı', cancelledOk: 'Randevu iptal edildi.',
-    news: 'Kampanyalar', profile: 'Profil', language: 'Dil', shop: 'Salon', hours: 'Çalışma saatleri', closed: 'kapalı',
-    address: 'Adres', phoneL: 'Telefon', owner: 'Sahip', admin: 'Yönetim', pin: 'PIN', unlock: 'Aç',
-    wrongPin: 'Hatalı PIN', newCampaign: 'Yeni kampanya', cTitle: 'Başlık', cText: 'Metin', cSection: 'Bölüm',
-    cAll: 'Tümü', cUntil: 'Geçerlilik sonu', cBadge: 'Rozet (ör. -%10)', publish: 'Yayınla', del: 'Sil',
-    campaignSaved: 'Kampanya yayınlandı.', required: 'Lütfen zorunlu alanları doldurun', invalidPhone: 'Geçerli bir telefon numarası girin',
-    invalidEmail: 'Geçerli bir e-posta girin', slotTaken: 'Bu saat maalesef dolu.',
+    privacy: 'Bilgilerin yalnızca randevun için kullanılır.', consent: 'Kampanya ve duyurular için e-posta almak istiyorum (opsiyonel).',
+    confirm: 'Randevuyu onayla', back: 'Geri', summary: 'Özet', doneTitle: 'Randevun oluşturuldu!',
+    doneText: 'Seni görmek için sabırsızlanıyoruz.', addCal: 'Takvime ekle', home: 'Ana sayfa',
+    myAppts: 'Randevularım', noAppts: 'Henüz randevu yok.', cancelAppt: 'Randevuyu iptal et', cancelled: 'İptal edildi',
+    active: 'Onaylı', cancelledOk: 'Randevu iptal edildi.', news: 'Kampanyalar', profile: 'Profil', language: 'Dil',
+    shop: 'Salon', hours: 'Çalışma saatleri', closed: 'kapalı', address: 'Adres', phoneL: 'Telefon', owner: 'Sahip',
+    admin: 'Yönetim', loginTitle: 'Giriş', email: 'E-posta', password: 'Şifre', signIn: 'Giriş yap', signOut: 'Çıkış yap',
+    loginFail: 'Giriş başarısız.', noProfile: 'Bu hesap için yetki tanımlanmamış.',
+    newCampaign: 'Yeni kampanya', cTitle: 'Başlık', cText: 'Metin', cSection: 'Bölüm', cAll: 'Tümü', cUntil: 'Geçerlilik sonu',
+    cBadge: 'Rozet (ör. -%10)', publish: 'Yayınla', del: 'Sil', campaignSaved: 'Kampanya yayınlandı.',
+    upcoming: 'Yaklaşan randevular', markDone: 'Tamamlandı', markNoShow: 'Gelmedi', markCancel: 'İptal et',
+    st_done: 'Tamamlandı', st_no_show: 'Gelmedi', required: 'Lütfen zorunlu alanları doldurun',
+    invalidPhone: 'Geçerli bir telefon numarası girin', invalidEmail: 'Geçerli bir e-posta girin',
+    slotTaken: 'Bu saat maalesef dolu.', netError: 'Bağlantı hatası, lütfen tekrar deneyin.',
+    loading: 'Yükleniyor …', loadErr: 'Bağlantı kurulamadı. Lütfen daha sonra tekrar deneyin.',
+    tooLate: 'İptal süresi doldu. Lütfen salonu arayın.', localNote: 'Bu randevular bu cihazda kayıtlıdır.',
     steps: ['Hizmet', 'Çalışan', 'Tarih & saat', 'Bilgiler'], navHome: 'Ana', navBook: 'Randevu', navNews: 'Kampanya',
-    navMine: 'Randevular', navProfile: 'Profil', logout: 'Çıkış', bookingsHere: 'Bu cihazdaki randevular'
+    navMine: 'Randevular', navProfile: 'Profil', logout: 'Çıkış', unlock: 'Giriş yap'
   },
   en: {
     langName: 'English', tagline: 'Premium barbershop & ladies’ salon', chooseLang: 'Choose your language',
@@ -243,18 +220,24 @@ const T = {
     anyStaff: 'Anyone available', anyStaffSub: 'Fastest booking', date: 'Date', time: 'Time',
     noSlots: 'No free times on this day.', today: 'Today', details: 'Your details', name: 'Full name',
     phone: 'Phone', email: 'Email (optional)', note: 'Note (optional)', notePh: 'e.g. preferred stylist, beard shape …',
-    privacy: 'Your data is only used for your appointment.', confirm: 'Confirm appointment', back: 'Back',
-    summary: 'Summary', doneTitle: 'Your appointment is booked!', doneText: 'We look forward to seeing you.',
-    addCal: 'Add to calendar', home: 'Back to home', myAppts: 'My appointments', noAppts: 'No appointments yet.',
-    cancelAppt: 'Cancel appointment', cancelled: 'Cancelled', active: 'Confirmed', cancelledOk: 'Appointment cancelled.',
-    news: 'Offers', profile: 'Profile', language: 'Language', shop: 'Studio', hours: 'Opening hours', closed: 'closed',
-    address: 'Address', phoneL: 'Phone', owner: 'Owner', admin: 'Admin', pin: 'PIN', unlock: 'Unlock',
-    wrongPin: 'Wrong PIN', newCampaign: 'New offer', cTitle: 'Title', cText: 'Text', cSection: 'Section',
-    cAll: 'All', cUntil: 'Valid until', cBadge: 'Badge (e.g. -10%)', publish: 'Publish', del: 'Delete',
-    campaignSaved: 'Offer published.', required: 'Please fill in the required fields', invalidPhone: 'Please enter a valid phone number',
-    invalidEmail: 'Please enter a valid email', slotTaken: 'Sorry, this time was just taken.',
+    privacy: 'Your data is only used for your appointment.', consent: 'I would like to receive offers and news by email (optional).',
+    confirm: 'Confirm appointment', back: 'Back', summary: 'Summary', doneTitle: 'Your appointment is booked!',
+    doneText: 'We look forward to seeing you.', addCal: 'Add to calendar', home: 'Back to home',
+    myAppts: 'My appointments', noAppts: 'No appointments yet.', cancelAppt: 'Cancel appointment', cancelled: 'Cancelled',
+    active: 'Confirmed', cancelledOk: 'Appointment cancelled.', news: 'Offers', profile: 'Profile', language: 'Language',
+    shop: 'Studio', hours: 'Opening hours', closed: 'closed', address: 'Address', phoneL: 'Phone', owner: 'Owner',
+    admin: 'Admin', loginTitle: 'Log in', email: 'Email', password: 'Password', signIn: 'Log in', signOut: 'Log out',
+    loginFail: 'Login failed.', noProfile: 'No access has been set up for this account.',
+    newCampaign: 'New offer', cTitle: 'Title', cText: 'Text', cSection: 'Section', cAll: 'All', cUntil: 'Valid until',
+    cBadge: 'Badge (e.g. -10%)', publish: 'Publish', del: 'Delete', campaignSaved: 'Offer published.',
+    upcoming: 'Upcoming appointments', markDone: 'Done', markNoShow: 'No-show', markCancel: 'Cancel',
+    st_done: 'Done', st_no_show: 'No-show', required: 'Please fill in the required fields',
+    invalidPhone: 'Please enter a valid phone number', invalidEmail: 'Please enter a valid email',
+    slotTaken: 'Sorry, this time was just taken.', netError: 'Connection error, please try again.',
+    loading: 'Loading …', loadErr: 'Could not connect. Please try again later.',
+    tooLate: 'The cancellation period has passed. Please call the salon.', localNote: 'These bookings are saved on this device.',
     steps: ['Service', 'Stylist', 'Date & time', 'Details'], navHome: 'Home', navBook: 'Book', navNews: 'Offers',
-    navMine: 'Bookings', navProfile: 'Profile', logout: 'Log out', bookingsHere: 'Bookings on this device'
+    navMine: 'Bookings', navProfile: 'Profile', logout: 'Log out', unlock: 'Log in'
   },
   ar: {
     langName: 'العربية', tagline: 'صالون حلاقة فاخر للرجال والنساء', chooseLang: 'اختر اللغة',
@@ -264,18 +247,24 @@ const T = {
     anyStaff: 'أي مختص متاح', anyStaffSub: 'أسرع حجز', date: 'التاريخ', time: 'الوقت',
     noSlots: 'لا توجد مواعيد فارغة في هذا اليوم.', today: 'اليوم', details: 'بياناتك', name: 'الاسم الكامل',
     phone: 'الهاتف', email: 'البريد الإلكتروني (اختياري)', note: 'ملاحظة (اختياري)', notePh: 'مثال: مختص معين، شكل اللحية …',
-    privacy: 'تُستخدم بياناتك فقط لموعدك.', confirm: 'تأكيد الموعد', back: 'رجوع',
-    summary: 'الملخص', doneTitle: 'تم حجز موعدك!', doneText: 'نتطلع لرؤيتك.',
-    addCal: 'إضافة إلى التقويم', home: 'الصفحة الرئيسية', myAppts: 'مواعيدي', noAppts: 'لا توجد مواعيد بعد.',
-    cancelAppt: 'إلغاء الموعد', cancelled: 'ملغى', active: 'مؤكد', cancelledOk: 'تم إلغاء الموعد.',
-    news: 'العروض', profile: 'الملف', language: 'اللغة', shop: 'الصالون', hours: 'ساعات العمل', closed: 'مغلق',
-    address: 'العنوان', phoneL: 'الهاتف', owner: 'المالك', admin: 'الإدارة', pin: 'رمز PIN', unlock: 'فتح',
-    wrongPin: 'رمز خاطئ', newCampaign: 'عرض جديد', cTitle: 'العنوان', cText: 'النص', cSection: 'القسم',
-    cAll: 'الكل', cUntil: 'صالح حتى', cBadge: 'الشارة (مثال: -10%)', publish: 'نشر', del: 'حذف',
-    campaignSaved: 'تم نشر العرض.', required: 'يرجى تعبئة الحقول المطلوبة', invalidPhone: 'أدخل رقم هاتف صحيحاً',
-    invalidEmail: 'أدخل بريداً إلكترونياً صحيحاً', slotTaken: 'عذراً، هذا الموعد تم حجزه للتو.',
+    privacy: 'تُستخدم بياناتك فقط لموعدك.', consent: 'أرغب في استلام العروض والأخبار عبر البريد الإلكتروني (اختياري).',
+    confirm: 'تأكيد الموعد', back: 'رجوع', summary: 'الملخص', doneTitle: 'تم حجز موعدك!',
+    doneText: 'نتطلع لرؤيتك.', addCal: 'إضافة إلى التقويم', home: 'الصفحة الرئيسية',
+    myAppts: 'مواعيدي', noAppts: 'لا توجد مواعيد بعد.', cancelAppt: 'إلغاء الموعد', cancelled: 'ملغى',
+    active: 'مؤكد', cancelledOk: 'تم إلغاء الموعد.', news: 'العروض', profile: 'الملف', language: 'اللغة',
+    shop: 'الصالون', hours: 'ساعات العمل', closed: 'مغلق', address: 'العنوان', phoneL: 'الهاتف', owner: 'المالك',
+    admin: 'الإدارة', loginTitle: 'تسجيل الدخول', email: 'البريد الإلكتروني', password: 'كلمة المرور', signIn: 'دخول', signOut: 'تسجيل الخروج',
+    loginFail: 'فشل تسجيل الدخول.', noProfile: 'لم يتم إعداد صلاحية لهذا الحساب.',
+    newCampaign: 'عرض جديد', cTitle: 'العنوان', cText: 'النص', cSection: 'القسم', cAll: 'الكل', cUntil: 'صالح حتى',
+    cBadge: 'الشارة (مثال: -10%)', publish: 'نشر', del: 'حذف', campaignSaved: 'تم نشر العرض.',
+    upcoming: 'المواعيد القادمة', markDone: 'تم', markNoShow: 'لم يحضر', markCancel: 'إلغاء',
+    st_done: 'تم', st_no_show: 'لم يحضر', required: 'يرجى تعبئة الحقول المطلوبة',
+    invalidPhone: 'أدخل رقم هاتف صحيحاً', invalidEmail: 'أدخل بريداً إلكترونياً صحيحاً',
+    slotTaken: 'عذراً، هذا الموعد تم حجزه للتو.', netError: 'خطأ في الاتصال، يرجى المحاولة مرة أخرى.',
+    loading: 'جارٍ التحميل …', loadErr: 'تعذر الاتصال. يرجى المحاولة لاحقاً.',
+    tooLate: 'انتهت مهلة الإلغاء. يرجى الاتصال بالصالون.', localNote: 'هذه المواعيد محفوظة على هذا الجهاز.',
     steps: ['الخدمة', 'المختص', 'التاريخ والوقت', 'البيانات'], navHome: 'الرئيسية', navBook: 'حجز', navNews: 'العروض',
-    navMine: 'مواعيدي', navProfile: 'الملف', logout: 'تسجيل الخروج', bookingsHere: 'الحجوزات على هذا الجهاز'
+    navMine: 'مواعيدي', navProfile: 'الملف', logout: 'تسجيل الخروج', unlock: 'دخول'
   }
 };
 const LOC = { de: 'de-DE', tr: 'tr-TR', en: 'en-GB', ar: 'ar' };
@@ -289,21 +278,24 @@ const ICON = {
   user:  '<svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg>'
 };
 
-/* ==================== State & Speicher ==================== */
+/* ==================== Zustand ==================== */
 const $ = s => document.querySelector(s);
 const load = (k, d) => { try { const v = JSON.parse(localStorage.getItem(k)); return v ?? d; } catch { return d; } };
 const save = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} };
 
 let lang = (() => { try { return localStorage.getItem('bb_lang'); } catch { return null; } })();
 let tab = 'home';
-let book = null;          // {section, serviceId, staff, date, time, step}
-let doneId = null;        // ID der soeben gebuchten Buchung
-let adminAuth = false;
-let bookings = load('bb_bookings', []);
-let extraCampaigns = load('bb_campaigns', []);
+let book = null;          // {section, serviceId, staffId|null, date, time, step, consent}
+let doneId = null;
+let services = [], staff = [], campaigns = [];
+let loading = true, loadError = false;
+let busy = { men: [], women: [] };   // belegte Zeiträume je Bereich (ohne Personendaten)
+let mine = load('bb_mine', []);      // Randevular bu cihazda (telefon dahil, sadece bu cihazda)
+let session = null, profile = null;  // Yönetici oturumu
+let adminBookings = [], adminCampaigns = [];
 
 const t = k => (T[lang] && T[lang][k] !== undefined) ? T[lang][k] : (T.de[k] ?? k);
-const L = o => o[lang] ?? o.de;
+const L = o => (o && (o[lang] ?? o.de)) || '';
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const pad = n => String(n).padStart(2, '0');
 const ymd = d => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
@@ -313,14 +305,24 @@ const fromMin = m => `${pad(Math.floor(m / 60))}:${pad(m % 60)}`;
 const arrowNext = () => lang === 'ar' ? '←' : '→';
 const arrowBack = () => lang === 'ar' ? '→' : '←';
 
-const service = (section, id) => CONFIG.sections[section].services.find(s => s.id === id);
-const svcName = b => { const s = service(b.section, b.serviceId); return s ? L(s.name) : ''; };
-const staffName = (section, idx) => idx === -1 ? t('anyStaff') : CONFIG.sections[section].staff[idx];
-const fmtDate = s => parseYmd(s).toLocaleDateString(LOC[lang] || 'de-DE', { weekday: 'long', day: 'numeric', month: 'long' });
-const activeCampaigns = () => [...CONFIG.campaigns, ...extraCampaigns]
-  .filter(c => !c.until || c.until >= ymd(new Date()));
+/* Berlin-Zeit → echter Zeitpunkt (Sommer-/Winterzeit wird berücksichtigt) */
+function berlinToDate(dateStr, minutes) {
+  const [y, m, d] = dateStr.split('-').map(Number);
+  const guess = Date.UTC(y, m - 1, d, Math.floor(minutes / 60), minutes % 60);
+  const fmt = new Intl.DateTimeFormat('en-US', { timeZone: CONFIG.tz, hourCycle: 'h23',
+    year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit' });
+  const p = Object.fromEntries(fmt.formatToParts(new Date(guess)).map(x => [x.type, x.value]));
+  const asUTC = Date.UTC(+p.year, +p.month - 1, +p.day, +p.hour, +p.minute);
+  return new Date(guess - (asUTC - guess));
+}
 
-/* ==================== Verfügbarkeit ==================== */
+const svc = id => services.find(s => s.id === id);
+const staffById = id => staff.find(s => s.id === id);
+const staffOf = section => staff.filter(s => s.section === section);
+const svcName = b => { const s = svc(b.service_id); return s ? L(s.name) : ''; };
+const fmtDate = s => parseYmd(s).toLocaleDateString(LOC[lang] || 'de-DE', { weekday: 'long', day: 'numeric', month: 'long' });
+const activeCampaigns = () => campaigns.filter(c => !c.valid_until || c.valid_until >= ymd(new Date()));
+
 function openDays() {
   const out = [];
   const today = new Date(); today.setHours(0, 0, 0, 0);
@@ -330,27 +332,57 @@ function openDays() {
   }
   return out;
 }
-function isFree(section, staffIdx, dateStr, start, dur) {
-  const end = start + dur;
-  return !bookings.some(b => b.status === 'active' && b.section === section && b.staff === staffIdx
-    && b.date === dateStr && b.start < end && (b.start + b.dur) > start);
+
+/* ==================== Daten laden ==================== */
+async function loadPublic() {
+  try {
+    const [s, st, c] = await Promise.all([
+      db.from('services').select('*').eq('active', true).order('sort_order'),
+      db.from('staff').select('*').eq('active', true).order('name'),
+      db.from('campaigns').select('*').eq('active', true).order('created_at', { ascending: false })
+    ]);
+    const err = s.error || st.error || c.error;
+    if (err) throw err;
+    services = s.data; staff = st.data; campaigns = c.data;
+    loadError = false;
+  } catch (e) {
+    console.error(e);
+    loadError = true;
+  }
+  loading = false;
 }
-function slotsFor(section, serviceId, staffIdx, dateStr) {
-  const svc = service(section, serviceId);
-  if (!svc) return [];
+
+async function refreshBusy(section) {
+  const days = openDays();
+  if (!days.length) { busy[section] = []; return; }
+  const from = berlinToDate(ymd(days[0]), 0);
+  const last = ymd(days[days.length - 1]);
+  const to = berlinToDate(last, 24 * 60);
+  const { data, error } = await db.rpc('get_busy', {
+    p_section: section, p_from: from.toISOString(), p_to: to.toISOString()
+  });
+  if (error) { console.error(error); toast(t('netError')); return; }
+  busy[section] = (data || []).map(b => ({ staffId: b.staff_id, start: new Date(b.starts_at), end: new Date(b.ends_at) }));
+}
+
+/* ==================== Verfügbarkeit ==================== */
+function slotsFor(section, serviceId, staffId, dateStr) {
+  const s = svc(serviceId);
+  if (!s) return [];
   const d = parseYmd(dateStr);
   const hours = CONFIG.hours[d.getDay()];
   if (!hours) return [];
   const [open, close] = hours;
-  const now = new Date();
-  const isToday = dateStr === ymd(now);
-  const nowMin = now.getHours() * 60 + now.getMinutes();
-  const candidates = staffIdx === -1 ? CONFIG.sections[section].staff.map((_, i) => i) : [staffIdx];
+  const now = Date.now() + 30 * 60000;
+  const candidates = staffId ? [staffId] : staffOf(section).map(x => x.id);
+  const list = busy[section] || [];
   const res = [];
-  for (let m = open * 60; m + svc.min <= close * 60; m += CONFIG.slotMinutes) {
-    if (isToday && m < nowMin + 30) continue;
-    const free = candidates.find(i => isFree(section, i, dateStr, m, svc.min));
-    if (free !== undefined) res.push({ time: fromMin(m), staff: free });
+  for (let m = open * 60; m + s.duration_min <= close * 60; m += CONFIG.slotMinutes) {
+    const start = berlinToDate(dateStr, m);
+    if (start.getTime() < now) continue;
+    const end = new Date(start.getTime() + s.duration_min * 60000);
+    const free = candidates.find(id => !list.some(b => b.staffId === id && b.start < end && b.end > start));
+    if (free) res.push({ time: fromMin(m), staffId: free, start, end });
   }
   return res;
 }
@@ -363,6 +395,8 @@ function render() {
   const bar = $('#tabbar');
   if (!lang) { $('#app').innerHTML = splash(); bar.hidden = true; return; }
   bar.hidden = false;
+  if (loading) { $('#app').innerHTML = `<div class="state">${t('loading')}</div>`; bar.innerHTML = tabsHtml(); return; }
+  if (loadError) { $('#app').innerHTML = `<div class="state">${t('loadErr')}<br><br><button class="ghost" data-act="retry">↻</button></div>`; bar.innerHTML = tabsHtml(); return; }
   let html;
   switch (tab) {
     case 'book': html = bookView(); break;
@@ -423,7 +457,7 @@ function homeView() {
 
 function bookView() {
   if (doneId) {
-    const b = bookings.find(x => x.id === doneId);
+    const b = mine.find(x => x.id === doneId);
     if (b) return doneView(b);
     doneId = null;
   }
@@ -432,20 +466,20 @@ function bookView() {
   }
   const steps = t('steps').map((s, i) =>
     `<div class="st${i <= book.step ? ' on' : ''}"><span>${i + 1}</span>${esc(s)}</div>`).join('');
-  const sec = CONFIG.sections[book.section];
+  const list = services.filter(s => s.section === book.section);
   let body = '';
   if (book.step === 0) {
-    body = `<div style="margin-top:14px">${sec.services.map(s => `
+    body = `<div style="margin-top:14px">${list.map(s => `
       <button class="svc" data-act="pickService" data-val="${s.id}">
-        <div><b>${esc(L(s.name))}</b><small>${s.min} ${t('min')}</small></div>
-        <span>€${s.price}</span></button>`).join('')}</div>`;
+        <div><b>${esc(L(s.name))}</b><small>${s.duration_min} ${t('min')}</small></div>
+        <span>€${s.price_eur}</span></button>`).join('')}</div>`;
   } else if (book.step === 1) {
     body = `<h3 class="lbl">${t('staff')}</h3>
-      <button class="svc any" data-act="pickStaff" data-val="-1">
+      <button class="svc any" data-act="pickStaff" data-val="">
         <div><b>${esc(t('anyStaff'))}</b><small>${esc(t('anyStaffSub'))}</small></div><span>✦</span></button>
-      ${sec.staff.map((n, i) => `
-      <button class="svc" data-act="pickStaff" data-val="${i}">
-        <div><b>${esc(n)}</b></div><span>${arrowNext()}</span></button>`).join('')}`;
+      ${staffOf(book.section).map(s => `
+      <button class="svc" data-act="pickStaff" data-val="${s.id}">
+        <div><b>${esc(s.name)}</b></div><span>${arrowNext()}</span></button>`).join('')}`;
   } else if (book.step === 2) {
     body = dateTimeHtml();
   } else {
@@ -466,14 +500,14 @@ function dateTimeHtml() {
   const LOCALE = LOC[lang] || 'de-DE';
   const chips = days.map((d, i) => {
     const s = ymd(d);
-    const n = slotsFor(book.section, book.serviceId, book.staff, s).length;
+    const n = slotsFor(book.section, book.serviceId, book.staffId, s).length;
     const label = i === 0 ? t('today') : d.toLocaleDateString(LOCALE, { weekday: 'short' });
     return `<button class="day${book.date === s ? ' sel' : ''}"${n ? '' : ' disabled'} data-act="pickDate" data-val="${s}">
       <small>${esc(label)}</small><b>${d.getDate()}</b><small>${esc(d.toLocaleDateString(LOCALE, { month: 'short' }))}</small></button>`;
   }).join('');
   let times = '';
   if (book.date) {
-    const slots = slotsFor(book.section, book.serviceId, book.staff, book.date);
+    const slots = slotsFor(book.section, book.serviceId, book.staffId, book.date);
     times = slots.length
       ? `<div class="times">${slots.map(x => `<button class="time${book.time === x.time ? ' sel' : ''}" data-act="pickTime" data-val="${x.time}">${x.time}</button>`).join('')}</div>`
       : `<p class="muted">${t('noSlots')}</p>`;
@@ -485,34 +519,39 @@ function dateTimeHtml() {
 }
 
 function detailsHtml() {
-  const svc = service(book.section, book.serviceId);
+  const s = svc(book.serviceId);
+  const staffName = book.staffId ? (staffById(book.staffId)?.name || '') : t('anyStaff');
   return `<form id="bookForm" class="card form" novalidate style="margin-top:14px">
     <div class="sum">
-      <div><small>${t('summary')}</small><b>${esc(L(svc.name))}</b>
-        <span>${fmtDate(book.date)} · ${book.time} · ${esc(staffName(book.section, book.staff))}</span></div>
-      <div class="price">€${svc.price}</div>
+      <div><small>${t('summary')}</small><b>${esc(L(s.name))}</b>
+        <span>${fmtDate(book.date)} · ${book.time} · ${esc(staffName)}</span></div>
+      <div class="price">€${s.price_eur}</div>
     </div>
     <h3 style="margin-top:14px">${t('details')}</h3>
     <label>${t('name')}<input name="name" autocomplete="name" required></label>
     <label>${t('phone')}<input name="phone" type="tel" autocomplete="tel" required></label>
     <label>${t('email')}<input name="email" type="email" autocomplete="email"></label>
     <label>${t('note')}<textarea name="note" rows="2" placeholder="${esc(t('notePh'))}"></textarea></label>
+    <label class="check"><input name="consent" type="checkbox"> <span>${t('consent')}</span></label>
     <p class="muted" style="font-size:.85rem">${t('privacy')}</p>
     <button class="cta" type="submit">${t('confirm')}</button>
   </form>`;
 }
 
 function summaryHtml(b) {
-  const svc = service(b.section, b.serviceId);
+  const s = svc(b.service_id);
+  const st = staffById(b.staff_id);
+  const start = new Date(b.starts_at);
+  const day = ymd(new Date(start.getTime()));
   return `<div class="sum">
     <div><small>${esc(t(b.section))}</small><b>${esc(svcName(b))}</b>
-      <span>${fmtDate(b.date)} · ${fromMin(b.start)} · ${esc(staffName(b.section, b.staff))}</span></div>
-    <div class="price">€${svc ? svc.price : ''}</div></div>`;
+      <span>${fmtDate(day)} · ${start.toLocaleTimeString(LOC[lang] || 'de-DE', { hour: '2-digit', minute: '2-digit', timeZone: CONFIG.tz })} · ${esc(st ? st.name : '')}</span></div>
+    <div class="price">€${s ? s.price_eur : ''}</div></div>`;
 }
 
 function doneView(b) {
   return `<div class="wrap done">
-    <div class="check"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.2 4.2L19 7"/></svg></div>
+    <div class="check-ring"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.2 4.2L19 7"/></svg></div>
     <h2>${t('doneTitle')}</h2>
     <p class="muted">${t('doneText')}</p>
     <div class="card">${summaryHtml(b)}</div>
@@ -530,30 +569,31 @@ function newsView() {
       </div>
       <h3 style="margin-top:10px">${esc(L(c.title))}</h3>
       <p>${esc(L(c.text))}</p>
-      ${c.until ? `<small>${t('cUntil')}: ${fmtDate(c.until)}</small>` : ''}
+      ${c.valid_until ? `<small>${t('cUntil')}: ${fmtDate(c.valid_until)}</small>` : ''}
       <div><button class="ghost" style="margin-top:10px" data-act="bookSection" data-val="${c.section}">${t('bookNow')} ${arrowNext()}</button></div>
     </article>`).join('');
   return `<div class="wrap"><h2>${t('news')}</h2>${list || `<p class="muted">${t('noCampaigns')}</p>`}</div>`;
 }
 
 function mineView() {
-  const list = [...bookings].sort((a, b) => a.date === b.date ? a.start - b.start : a.date.localeCompare(b.date));
-  const today = ymd(new Date());
+  const list = [...mine].sort((a, b) => a.starts_at.localeCompare(b.starts_at));
+  const now = Date.now();
   const cards = list.map(b => {
     const active = b.status === 'active';
-    const future = b.date >= today;
+    const future = new Date(b.starts_at).getTime() > now;
     return `<article class="card">
       ${summaryHtml(b)}
       <div class="rowline">
         <span class="pill ${active ? 'on' : 'off'}">${active ? t('active') : t('cancelled')}</span>
         <span class="acts">
           ${active ? `<button class="ghost sm" data-act="addCal" data-val="${b.id}">${t('addCal')}</button>` : ''}
-          ${active && future ? `<button class="ghost sm danger" data-act="cancelBooking" data-val="${b.id}">${t('cancelAppt')}</button>` : ''}
+          ${active && future ? `<button class="ghost sm danger" data-act="cancelMine" data-val="${b.id}">${t('cancelAppt')}</button>` : ''}
         </span>
       </div>
     </article>`;
   }).join('');
-  return `<div class="wrap"><h2>${t('myAppts')}</h2>${cards || `<p class="muted">${t('noAppts')}</p>`}</div>`;
+  return `<div class="wrap"><h2>${t('myAppts')}</h2>
+    ${cards ? `<p class="muted" style="font-size:.85rem">${t('localNote')}</p>${cards}` : `<p class="muted">${t('noAppts')}</p>`}</div>`;
 }
 
 function hoursHtml() {
@@ -569,12 +609,20 @@ function hoursHtml() {
 function profileView() {
   const langs = Object.keys(T).map(k =>
     `<button class="lang${k === lang ? ' on' : ''}" data-act="setLang" data-val="${k}">${T[k].langName}</button>`).join('');
-  const adminBlock = adminAuth ? adminHtml() : `
-    <form id="pinForm" class="card form">
-      <h3>${t('admin')}</h3>
-      <label>${t('pin')}<input name="pin" type="password" inputmode="numeric" autocomplete="off" required></label>
-      <button class="cta" type="submit">${t('unlock')}</button>
+  let adminBlock;
+  if (!session) {
+    adminBlock = `<form id="loginForm" class="card form">
+      <h3>${t('loginTitle')}</h3>
+      <label>${t('email')}<input name="email" type="email" autocomplete="username" required></label>
+      <label>${t('password')}<input name="password" type="password" autocomplete="current-password" required></label>
+      <button class="cta" type="submit">${t('signIn')}</button>
     </form>`;
+  } else if (!profile) {
+    adminBlock = `<div class="card"><p>${t('noProfile')}</p>
+      <button class="ghost wide" data-act="logout">${t('signOut')}</button></div>`;
+  } else {
+    adminBlock = adminHtml();
+  }
   return `<div class="wrap">
     <h2>${t('profile')}</h2>
     <div class="card"><h3>${t('language')}</h3><div class="langs" style="margin:12px 0 0;max-width:none">${langs}</div></div>
@@ -586,21 +634,37 @@ function profileView() {
       <p class="muted">${t('phoneL')}: <a href="tel:${esc(CONFIG.phone.replace(/\s/g, ''))}" style="color:var(--gold)">${esc(CONFIG.phone)}</a></p>
       <h4>${t('hours')}</h4>${hoursHtml()}
     </div>
+    <h2 style="margin-top:20px">${t('admin')}</h2>
     ${adminBlock}
   </div>`;
 }
 
 function adminHtml() {
-  const upcoming = bookings.filter(b => b.status === 'active')
-    .sort((a, b) => a.date === b.date ? a.start - b.start : a.date.localeCompare(b.date));
-  const camps = extraCampaigns.map(c => `
-    <div class="row"><div><b>${esc(c.title.de)}</b><small>${esc(c.section)} · ${esc(c.until || '')}</small></div>
-    <button class="ghost sm danger" data-act="delCampaign" data-val="${c.id}">${t('del')}</button></div>`).join('')
-    || '<p class="muted">—</p>';
-  const bks = upcoming.slice(0, 30).map(b => `
-    <div class="row"><div><b>${esc(b.name)}</b><small>${fmtDate(b.date)} · ${fromMin(b.start)} · ${esc(svcName(b))} · ${esc(staffName(b.section, b.staff))}</small></div></div>`).join('')
-    || '<p class="muted">—</p>';
+  const canCampaign = ['owner', 'deputy', 'section_manager'].includes(profile.role);
+  const bookingsList = adminBookings.map(b => `
+    <div class="row" style="align-items:flex-start">
+      <div style="flex:1">
+        <b>${esc(b.customer_name)}</b>
+        <small>${esc(b.customer_phone)}${b.customer_email ? ' · ' + esc(b.customer_email) : ''}</small>
+        <small>${esc(b.section === 'men' ? t('men') : t('women'))} · ${esc(svcNameFromRow(b))} · ${esc(staffById(b.staff_id)?.name || '')}</small>
+        <small>${fmtDate(ymd(new Date(b.starts_at)))} · ${new Date(b.starts_at).toLocaleTimeString(LOC[lang] || 'de-DE', { hour: '2-digit', minute: '2-digit', timeZone: CONFIG.tz })}</small>
+        ${b.note ? `<small>“${esc(b.note)}”</small>` : ''}
+      </div>
+      <div class="acts" style="flex-direction:column;align-items:flex-end">
+        <button class="ghost sm" data-act="setStatus" data-id="${b.id}" data-val="done">${t('markDone')}</button>
+        <button class="ghost sm" data-act="setStatus" data-id="${b.id}" data-val="no_show">${t('markNoShow')}</button>
+        <button class="ghost sm danger" data-act="setStatus" data-id="${b.id}" data-val="cancelled">${t('markCancel')}</button>
+      </div>
+    </div>`).join('') || '<p class="muted">—</p>';
+
+  const camps = adminCampaigns.map(c => `
+    <div class="row"><div><b>${esc(L(c.title))}</b><small>${esc(c.section)} · ${esc(c.valid_until || '')}</small></div>
+    <button class="ghost sm danger" data-act="delCampaign" data-val="${c.id}">${t('del')}</button></div>`).join('') || '<p class="muted">—</p>';
+
   return `
+    <div class="card"><small>${esc(profile.full_name)} · ${esc(profile.role)}</small></div>
+    <div class="card"><h3>${t('upcoming')} (${adminBookings.length})</h3>${bookingsList}</div>
+    ${canCampaign ? `
     <div class="card">
       <h3>${t('newCampaign')}</h3>
       <form id="campForm" class="form">
@@ -608,32 +672,37 @@ function adminHtml() {
         <label>${t('cText')}<textarea name="text" rows="3" required></textarea></label>
         <label>${t('cSection')}
           <select name="section">
-            <option value="all">${t('cAll')}</option>
+            ${profile.role === 'section_manager' ? '' : `<option value="all">${t('cAll')}</option>`}
             <option value="men">${t('men')}</option>
             <option value="women">${t('women')}</option>
           </select></label>
-        <label>${t('cUntil')}<input name="until" type="date" required></label>
+        <label>${t('cUntil')}<input name="valid_until" type="date" required></label>
         <label>${t('cBadge')}<input name="badge"></label>
         <button class="cta" type="submit">${t('publish')}</button>
       </form>
     </div>
-    <div class="card"><h3>${t('campaigns')}</h3>${camps}</div>
-    <div class="card"><h3>${t('bookingsHere')} (${upcoming.length})</h3>${bks}</div>
-    <button class="ghost wide" data-act="logout">${t('logout')}</button>`;
+    <div class="card"><h3>${t('campaigns')}</h3>${camps}</div>` : ''}
+    <button class="ghost wide" data-act="logout">${t('signOut')}</button>`;
 }
+
+function svcNameFromRow(b) { const s = svc(b.service_id); return s ? L(s.name) : b.service_id; }
 
 /* ==================== Aktionen ==================== */
-function startBook(section) {
-  book = { section, serviceId: null, staff: -1, date: null, time: null, step: 0 };
+async function startBook(section) {
+  book = { section, serviceId: null, staffId: null, date: null, time: null, step: 0 };
   doneId = null;
   tab = 'book';
+  render();
+  await refreshBusy(section);
+  render();
 }
 
-function pickStaff(idx) {
-  book.staff = idx;
+async function pickStaff(staffId) {
+  book.staffId = staffId || null;
   book.step = 2;
   book.time = null;
-  const first = openDays().find(d => slotsFor(book.section, book.serviceId, book.staff, ymd(d)).length);
+  await refreshBusy(book.section);
+  const first = openDays().find(d => slotsFor(book.section, book.serviceId, book.staffId, ymd(d)).length);
   book.date = first ? ymd(first) : null;
 }
 
@@ -644,72 +713,142 @@ function backStep() {
   book.step--;
 }
 
-function confirmBooking(f) {
+async function confirmBooking(f) {
   const name = f.elements.name.value.trim();
   const phone = f.elements.phone.value.trim();
   const email = f.elements.email.value.trim();
   const note = f.elements.note.value.trim();
+  const consent = f.elements.consent.checked;
   if (name.length < 2) return toast(t('required'));
   if (!/^[+0-9 ()\/-]{6,}$/.test(phone)) return toast(t('invalidPhone'));
   if (email && !/^\S+@\S+\.\S+$/.test(email)) return toast(t('invalidEmail'));
 
-  const svc = service(book.section, book.serviceId);
-  const slot = slotsFor(book.section, book.serviceId, book.staff, book.date).find(s => s.time === book.time);
-  if (!svc || !slot) { toast(t('slotTaken')); book.step = 2; book.time = null; return; }
+  const s = svc(book.serviceId);
+  await refreshBusy(book.section);
+  const slot = slotsFor(book.section, book.serviceId, book.staffId, book.date).find(x => x.time === book.time);
+  if (!s || !slot) { toast(t('slotTaken')); book.step = 2; book.time = null; render(); return; }
 
-  const b = {
-    id: Date.now().toString(36) + Math.random().toString(36).slice(2, 6),
-    section: book.section, serviceId: book.serviceId, staff: slot.staff,
-    date: book.date, start: toMin(book.time), dur: svc.min,
-    name, phone, email, note, status: 'active', createdAt: Date.now(), lang
+  const id = crypto.randomUUID();
+  const row = {
+    id, section: book.section, service_id: s.id, staff_id: slot.staffId,
+    starts_at: slot.start.toISOString(), ends_at: slot.end.toISOString(),
+    customer_name: name, customer_phone: phone, customer_email: email || null,
+    note: note || null, language: lang || 'de', status: 'active', campaign_consent: consent
   };
-  bookings.push(b);
-  save('bb_bookings', bookings);
+  const { error } = await db.from('bookings').insert(row);
+  if (error) {
+    if (error.code === '23P01') { // Zeitkonflikt (Exclusion-Constraint)
+      toast(t('slotTaken'));
+      await refreshBusy(book.section);
+      book.step = 2; book.time = null;
+      return;
+    }
+    console.error(error);
+    toast(t('netError'));
+    return;
+  }
+  mine.push({ id, section: book.section, service_id: s.id, staff_id: slot.staffId,
+    starts_at: row.starts_at, ends_at: row.ends_at, phone, status: 'active' });
+  save('bb_mine', mine);
   book = null;
-  doneId = b.id;
+  doneId = id;
   tab = 'book';
 }
 
-function cancelBooking(id) {
-  const b = bookings.find(x => x.id === id);
+async function cancelMine(id) {
+  const b = mine.find(x => x.id === id);
   if (!b) return;
-  b.status = 'cancelled';
-  save('bb_bookings', bookings);
-  toast(t('cancelledOk'));
-}
-
-function addCampaign(f) {
-  const title = f.elements.title.value.trim();
-  const text = f.elements.text.value.trim();
-  const until = f.elements.until.value;
-  if (!title || !text || !until) return toast(t('required'));
-  extraCampaigns.unshift({
-    id: 'x' + Date.now().toString(36),
-    section: f.elements.section.value,
-    until,
-    badge: f.elements.badge.value.trim(),
-    title: { de: title, tr: title, en: title, ar: title },
-    text: { de: text, tr: text, en: text, ar: text }
-  });
-  save('bb_campaigns', extraCampaigns);
-  toast(t('campaignSaved'));
+  const { data, error } = await db.rpc('cancel_booking_by_customer', { p_id: id, p_phone: b.phone });
+  if (error) { console.error(error); return toast(t('netError')); }
+  if (data === 'cancelled') {
+    b.status = 'cancelled';
+    save('bb_mine', mine);
+    toast(t('cancelledOk'));
+  } else if (data === 'too_late') {
+    toast(t('tooLate'));
+  } else {
+    toast(t('netError'));
+  }
 }
 
 function downloadIcs(id) {
-  const b = bookings.find(x => x.id === id);
+  const b = mine.find(x => x.id === id);
   if (!b) return;
-  const d = b.date.replace(/-/g, '');
-  const s = `${d}T${fromMin(b.start).replace(':', '')}00`;
-  const e = `${d}T${fromMin(b.start + b.dur).replace(':', '')}00`;
-  const stamp = new Date().toISOString().replace(/[-:]/g, '').split('.')[0] + 'Z';
+  const fmt = iso => {
+    const d = new Date(iso);
+    return d.toISOString().replace(/[-:]/g, '').split('.')[0] + 'Z';
+  };
+  const s = svc(b.service_id);
   const ics = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Batus Barbershop//Termin//DE', 'BEGIN:VEVENT',
-    `UID:${b.id}@batus-barbershop`, `DTSTAMP:${stamp}`, `DTSTART:${s}`, `DTEND:${e}`,
-    `SUMMARY:${CONFIG.shopName} – ${svcName(b)}`, `LOCATION:${CONFIG.address}`, 'END:VEVENT', 'END:VCALENDAR'].join('\r\n');
+    `UID:${b.id}@batus-barbershop`, `DTSTAMP:${fmt(new Date().toISOString())}`,
+    `DTSTART:${fmt(b.starts_at)}`, `DTEND:${fmt(b.ends_at)}`,
+    `SUMMARY:${CONFIG.shopName} – ${s ? L(s.name) : ''}`, `LOCATION:${CONFIG.address}`,
+    'END:VEVENT', 'END:VCALENDAR'].join('\r\n');
   const url = URL.createObjectURL(new Blob([ics], { type: 'text/calendar' }));
   const a = document.createElement('a');
-  a.href = url; a.download = `termin-${b.date}.ics`;
+  a.href = url; a.download = `termin-${ymd(new Date(b.starts_at))}.ics`;
   document.body.appendChild(a); a.click(); a.remove();
   setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+
+/* ---------- Yönetici ---------- */
+async function loadAdmin() {
+  if (!session) return;
+  const { data: p, error: pe } = await db.from('profiles').select('*').eq('user_id', session.user.id).maybeSingle();
+  if (pe) { console.error(pe); profile = null; return; }
+  profile = p;
+  if (!profile) return;
+  const [b, c] = await Promise.all([
+    db.from('bookings').select('*').eq('status', 'active').order('starts_at').limit(200),
+    db.from('campaigns').select('*').eq('active', true).order('created_at', { ascending: false })
+  ]);
+  adminBookings = b.data || [];
+  adminCampaigns = c.data || [];
+  if (b.error) console.error(b.error);
+  if (c.error) console.error(c.error);
+}
+
+async function login(f) {
+  const { data, error } = await db.auth.signInWithPassword({
+    email: f.elements.email.value.trim(), password: f.elements.password.value
+  });
+  if (error || !data.session) return toast(t('loginFail'));
+  session = data.session;
+  await loadAdmin();
+}
+
+async function logout() {
+  await db.auth.signOut();
+  session = null; profile = null; adminBookings = []; adminCampaigns = [];
+}
+
+async function setStatus(id, status) {
+  const { error } = await db.from('bookings').update({ status }).eq('id', id);
+  if (error) return toast(t('netError'));
+  adminBookings = adminBookings.filter(b => b.id !== id || status === 'active');
+}
+
+async function addCampaign(f) {
+  const title = f.elements.title.value.trim();
+  const text = f.elements.text.value.trim();
+  const valid_until = f.elements.valid_until.value;
+  if (!title || !text || !valid_until) return toast(t('required'));
+  const { error } = await db.from('campaigns').insert({
+    section: f.elements.section.value,
+    title: { de: title, tr: title, en: title, ar: title },
+    text: { de: text, tr: text, en: text, ar: text },
+    badge: f.elements.badge.value.trim() || null,
+    valid_until, active: true
+  });
+  if (error) return toast(t('netError'));
+  toast(t('campaignSaved'));
+  await loadPublic();
+}
+
+async function deleteCampaign(id) {
+  const { error } = await db.from('campaigns').update({ active: false }).eq('id', id);
+  if (error) return toast(t('netError'));
+  await loadPublic();
 }
 
 let toastTimer;
@@ -718,11 +857,11 @@ function toast(msg) {
   el.textContent = msg;
   el.classList.add('show');
   clearTimeout(toastTimer);
-  toastTimer = setTimeout(() => el.classList.remove('show'), 2600);
+  toastTimer = setTimeout(() => el.classList.remove('show'), 2800);
 }
 
 /* ==================== Ereignisse ==================== */
-document.addEventListener('click', e => {
+document.addEventListener('click', async e => {
   const el = e.target.closest('[data-act]');
   if (!el) return;
   const a = el.dataset.act, v = el.dataset.val;
@@ -734,43 +873,47 @@ document.addEventListener('click', e => {
       if (first) tab = 'home';
       break;
     }
-    case 'goTab': tab = v; doneId = null; break;
+    case 'retry': location.reload(); return;
+    case 'goTab': tab = v; doneId = null; if (v === 'profile') await loadAdmin(); break;
     case 'goHome': doneId = null; book = null; tab = 'home'; break;
-    case 'pickSection': startBook(v); break;
+    case 'pickSection': await startBook(v); return;
     case 'bookSection':
-      if (v === 'men' || v === 'women') startBook(v);
-      else { book = null; doneId = null; tab = 'book'; }
-      break;
+      if (v === 'men' || v === 'women') { await startBook(v); return; }
+      book = null; doneId = null; tab = 'book'; break;
     case 'pickService': book.serviceId = v; book.step = 1; break;
-    case 'pickStaff': pickStaff(parseInt(v, 10)); break;
+    case 'pickStaff': await pickStaff(v); break;
     case 'pickDate': book.date = v; book.time = null; break;
     case 'pickTime': book.time = v; book.step = 3; break;
     case 'back': backStep(); break;
-    case 'cancelBooking': cancelBooking(v); break;
+    case 'cancelMine': await cancelMine(v); break;
     case 'addCal': downloadIcs(v); break;
-    case 'delCampaign':
-      extraCampaigns = extraCampaigns.filter(c => c.id !== v);
-      save('bb_campaigns', extraCampaigns);
-      break;
-    case 'logout': adminAuth = false; break;
+    case 'setStatus': await setStatus(el.dataset.id, v); break;
+    case 'delCampaign': await deleteCampaign(v); break;
+    case 'logout': await logout(); break;
     default: return;
   }
   render();
 });
 
-document.addEventListener('submit', e => {
+document.addEventListener('submit', async e => {
   e.preventDefault();
   const f = e.target;
-  if (f.id === 'bookForm') confirmBooking(f);
-  else if (f.id === 'pinForm') {
-    if (f.elements.pin.value === CONFIG.adminPin) { adminAuth = true; toast(t('unlock') + ' ✓'); }
-    else toast(t('wrongPin'));
-  } else if (f.id === 'campForm') addCampaign(f);
+  if (f.id === 'bookForm') await confirmBooking(f);
+  else if (f.id === 'loginForm') await login(f);
+  else if (f.id === 'campForm') await addCampaign(f);
   render();
 });
 
 /* ==================== Start ==================== */
-render();
+(async () => {
+  render();
+  const { data } = await db.auth.getSession();
+  session = data.session || null;
+  await loadPublic();
+  if (session) await loadAdmin();
+  render();
+})();
+
 if ('serviceWorker' in navigator) {
   window.addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
 }
