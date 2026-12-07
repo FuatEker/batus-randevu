@@ -144,13 +144,13 @@ input:focus,textarea:focus,select:focus{outline:none;border-color:var(--gold);bo
 const CONFIG = {
   shopName: "Batu's Barbershop",
   owner: 'Batuhan Eker',
-  address: 'Augsburg, Deutschland',   // ← Straße & Hausnummer eintragen
-  phone: '+49 000 000000',            // ← echte Telefonnummer eintragen
+  address: 'Wertachstraße 18, 86153 Augsburg, Deutschland',
+  phone: '+49 1590 1981868',
   slotMinutes: 30,
   horizonDays: 21,
   tz: 'Europe/Berlin',
-  // 0 = So, 1 = Mo … 6 = Sa   (null = geschlossen)
-  hours: { 0: null, 1: [9, 19], 2: [9, 19], 3: [9, 19], 4: [9, 19], 5: [9, 19], 6: [9, 18] },
+  // 0 = So, 1 = Mo … 6 = Sa   (null = geschlossen). Werte in Minuten: 510 = 08:30, 1200 = 20:00
+  hours: { 0: null, 1: [510, 1200], 2: [510, 1200], 3: [510, 1200], 4: [510, 1200], 5: [510, 1200], 6: [480, 1080] },
   supabaseUrl: 'https://gjewtwcfcleukpfgsydf.supabase.co',
   supabaseKey: 'sb_publishable_QdhNLqA5vTnFCkGjISjh8w_LTUYzVJe'
 };
@@ -377,7 +377,7 @@ function slotsFor(section, serviceId, staffId, dateStr) {
   const candidates = staffId ? [staffId] : staffOf(section).map(x => x.id);
   const list = busy[section] || [];
   const res = [];
-  for (let m = open * 60; m + s.duration_min <= close * 60; m += CONFIG.slotMinutes) {
+  for (let m = open; m + s.duration_min <= close; m += CONFIG.slotMinutes) {
     const start = berlinToDate(dateStr, m);
     if (start.getTime() < now) continue;
     const end = new Date(start.getTime() + s.duration_min * 60000);
@@ -602,7 +602,7 @@ function hoursHtml() {
     const d = new Date(base); d.setDate(base.getDate() + i);
     const h = CONFIG.hours[d.getDay()];
     return `<div class="hrs"><span>${d.toLocaleDateString(LOC[lang] || 'de-DE', { weekday: 'long' })}</span>
-      <span>${h ? `${pad(h[0])}:00 – ${pad(h[1])}:00` : t('closed')}</span></div>`;
+      <span>${h ? `${fromMin(h[0])} – ${fromMin(h[1])}` : t('closed')}</span></div>`;
   }).join('');
 }
 
