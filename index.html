@@ -869,12 +869,17 @@ async function addCampaign(f) {
   if (error) return toast(t('netError'));
   toast(t('campaignSaved'));
   await loadPublic();
+  await loadAdmin();
 }
 
 async function deleteCampaign(id) {
-  const { error } = await db.from('campaigns').update({ active: false }).eq('id', id);
-  if (error) return toast(t('netError'));
+  const { data, error } = await db.from('campaigns').update({ active: false }).eq('id', id).select();
+  if (error || !data || !data.length) {
+    console.error(error || 'Kampanya güncellenmedi (yetki veya kayıt bulunamadı)');
+    return toast(t('netError'));
+  }
   await loadPublic();
+  await loadAdmin();
 }
 
 let toastTimer;
