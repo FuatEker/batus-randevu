@@ -179,7 +179,13 @@ const T = {
     upcoming: 'Kommende Termine', markDone: 'Erledigt', markNoShow: 'Nicht erschienen', markCancel: 'Stornieren',
     st_done: 'Erledigt', st_no_show: 'Nicht erschienen', required: 'Bitte Pflichtfelder ausfüllen',
     invalidPhone: 'Bitte eine gültige Telefonnummer eingeben', invalidEmail: 'Bitte eine gültige E-Mail eingeben',
-    slotTaken: 'Diese Zeit ist leider schon vergeben.', netError: 'Verbindungsfehler, bitte erneut versuchen.',
+    slotTaken: 'Diese Zeit ist leider schon vergeben.',
+    lim_too_soon: 'Dieser Termin liegt zu nah. Bitte wähle einen späteren Zeitpunkt.',
+    lim_too_far: 'Termine können höchstens 21 Tage im Voraus gebucht werden.',
+    lim_closed: 'Am Sonntag haben wir geschlossen.',
+    lim_outside: 'Diese Zeit liegt außerhalb unserer Öffnungszeiten.',
+    lim_phone: 'Du hast bereits 3 aktive Termine mit dieser Telefonnummer.',
+    lim_rate: 'Gerade gibt es sehr viele Buchungen. Bitte versuche es in einigen Minuten erneut.', netError: 'Verbindungsfehler, bitte erneut versuchen.',
     loading: 'Wird geladen …', loadErr: 'Verbindung fehlgeschlagen. Bitte später erneut versuchen.',
     tooLate: 'Die Stornierungsfrist ist abgelaufen. Bitte ruf den Salon an.', localNote: 'Diese Termine sind auf diesem Gerät gespeichert.',
     steps: ['Leistung', 'Mitarbeiter', 'Termin', 'Daten'], navHome: 'Start', navBook: 'Buchen', navNews: 'Aktionen',
@@ -206,7 +212,13 @@ const T = {
     upcoming: 'Yaklaşan randevular', markDone: 'Tamamlandı', markNoShow: 'Gelmedi', markCancel: 'İptal et',
     st_done: 'Tamamlandı', st_no_show: 'Gelmedi', required: 'Lütfen zorunlu alanları doldurun',
     invalidPhone: 'Geçerli bir telefon numarası girin', invalidEmail: 'Geçerli bir e-posta girin',
-    slotTaken: 'Bu saat maalesef dolu.', netError: 'Bağlantı hatası, lütfen tekrar deneyin.',
+    slotTaken: 'Bu saat maalesef dolu.',
+    lim_too_soon: 'Bu randevu saati çok yakın. Lütfen daha ileri bir saat seç.',
+    lim_too_far: 'Randevular en fazla 21 gün önceden alınabilir.',
+    lim_closed: 'Pazar günleri kapalıyız.',
+    lim_outside: 'Bu saat çalışma saatlerimizin dışında.',
+    lim_phone: 'Bu telefon numarasıyla zaten 3 aktif randevun var.',
+    lim_rate: 'Şu an çok fazla randevu işlemi var. Birkaç dakika sonra tekrar dene.', netError: 'Bağlantı hatası, lütfen tekrar deneyin.',
     loading: 'Yükleniyor …', loadErr: 'Bağlantı kurulamadı. Lütfen daha sonra tekrar deneyin.',
     tooLate: 'İptal süresi doldu. Lütfen salonu arayın.', localNote: 'Bu randevular bu cihazda kayıtlıdır.',
     steps: ['Hizmet', 'Çalışan', 'Tarih & saat', 'Bilgiler'], navHome: 'Ana', navBook: 'Randevu', navNews: 'Kampanya',
@@ -233,7 +245,13 @@ const T = {
     upcoming: 'Upcoming appointments', markDone: 'Done', markNoShow: 'No-show', markCancel: 'Cancel',
     st_done: 'Done', st_no_show: 'No-show', required: 'Please fill in the required fields',
     invalidPhone: 'Please enter a valid phone number', invalidEmail: 'Please enter a valid email',
-    slotTaken: 'Sorry, this time was just taken.', netError: 'Connection error, please try again.',
+    slotTaken: 'Sorry, this time was just taken.',
+    lim_too_soon: 'This time is too soon. Please choose a later time.',
+    lim_too_far: 'Appointments can be booked up to 21 days in advance.',
+    lim_closed: 'We are closed on Sundays.',
+    lim_outside: 'This time is outside our opening hours.',
+    lim_phone: 'You already have 3 active appointments with this phone number.',
+    lim_rate: 'Too many bookings right now. Please try again in a few minutes.', netError: 'Connection error, please try again.',
     loading: 'Loading …', loadErr: 'Could not connect. Please try again later.',
     tooLate: 'The cancellation period has passed. Please call the salon.', localNote: 'These bookings are saved on this device.',
     steps: ['Service', 'Stylist', 'Date & time', 'Details'], navHome: 'Home', navBook: 'Book', navNews: 'Offers',
@@ -260,7 +278,13 @@ const T = {
     upcoming: 'المواعيد القادمة', markDone: 'تم', markNoShow: 'لم يحضر', markCancel: 'إلغاء',
     st_done: 'تم', st_no_show: 'لم يحضر', required: 'يرجى تعبئة الحقول المطلوبة',
     invalidPhone: 'أدخل رقم هاتف صحيحاً', invalidEmail: 'أدخل بريداً إلكترونياً صحيحاً',
-    slotTaken: 'عذراً، هذا الموعد تم حجزه للتو.', netError: 'خطأ في الاتصال، يرجى المحاولة مرة أخرى.',
+    slotTaken: 'عذراً، هذا الموعد تم حجزه للتو.',
+    lim_too_soon: 'هذا الموعد قريب جداً. يرجى اختيار وقت لاحق.',
+    lim_too_far: 'يمكن حجز المواعيد قبل 21 يوماً كحد أقصى.',
+    lim_closed: 'نحن مغلقون أيام الأحد.',
+    lim_outside: 'هذا الوقت خارج ساعات العمل.',
+    lim_phone: 'لديك بالفعل 3 مواعيد نشطة بهذا الرقم.',
+    lim_rate: 'يوجد عدد كبير من الحجوزات حالياً. يرجى المحاولة بعد بضع دقائق.', netError: 'خطأ في الاتصال، يرجى المحاولة مرة أخرى.',
     loading: 'جارٍ التحميل …', loadErr: 'تعذر الاتصال. يرجى المحاولة لاحقاً.',
     tooLate: 'انتهت مهلة الإلغاء. يرجى الاتصال بالصالون.', localNote: 'هذه المواعيد محفوظة على هذا الجهاز.',
     steps: ['الخدمة', 'المختص', 'التاريخ والوقت', 'البيانات'], navHome: 'الرئيسية', navBook: 'حجز', navNews: 'العروض',
@@ -744,6 +768,11 @@ async function confirmBooking(f) {
       book.step = 2; book.time = null;
       return;
     }
+    // Veritabanı kuralı (step3_anti_spam.sql) reddettiyse açıklayıcı mesaj göster
+    const limitKeys = { too_soon: 'lim_too_soon', too_far: 'lim_too_far', closed: 'lim_closed',
+      outside_hours: 'lim_outside', phone_limit: 'lim_phone', rate_limit: 'lim_rate' };
+    const hit = Object.keys(limitKeys).find(k => String(error.message || '').includes(k));
+    if (hit) { toast(t(limitKeys[hit])); return; }
     console.error(error);
     toast(t('netError'));
     return;
